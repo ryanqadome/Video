@@ -1,0 +1,16 @@
+name: render-video
+on: [push, workflow_dispatch]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core libfribidi0
+      - run: python3 -m venv venv && venv/bin/pip install pillow
+      - run: venv/bin/python video.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mouse-video
+          path: mouse.mp4
+          video.py
+          
